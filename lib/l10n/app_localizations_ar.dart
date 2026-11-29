@@ -209,4 +209,47 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get home => 'الرئيسية';
+
+  @override
+  String get accountCreatedSuccessfully => 'تم إنشاء الحساب بنجاح';
+
+  @override
+  String get passwordResetSent =>
+      'لو في حساب بالإيميل ده، بعتنالك رابط إعادة تعيين الباسورد. راجع بريدك أو الـ Spam.';
+
+  @override
+  String get authUserNotFound => 'مفيش حساب مسجل بالإيميل ده.';
+
+  @override
+  String get authWrongPassword => 'الباسورد غلط. حاول تاني.';
+
+  @override
+  String get authInvalidCredential => 'الإيميل أو الباسورد غير صحيح.';
+
+  @override
+  String get authEmailAlreadyInUse => 'الإيميل ده مستخدم قبل كدا.';
+
+  @override
+  String get authWeakPassword => 'الباسورد ضعيف جدًا.';
+
+  @override
+  String get authUserDisabled => 'الحساب ده تم تعطيله.';
+
+  @override
+  String get authTooManyRequests => 'محاولات كتير جدًا. استنى شوية وحاول تاني.';
+
+  @override
+  String get authOperationNotAllowed => 'طريقة تسجيل الدخول دي غير مفعّلة.';
+
+  @override
+  String get authGoogleSignInFailed => 'فشل تسجيل الدخول بجوجل. حاول تاني.';
+
+  @override
+  String get authNetworkError => 'اتأكد من اتصالك بالإنترنت وحاول تاني.';
+
+  @override
+  String get authUnknownError => 'حصلت مشكلة. حاول تاني.';
+
+  @override
+  String get logout => 'تسجيل الخروج';
 }

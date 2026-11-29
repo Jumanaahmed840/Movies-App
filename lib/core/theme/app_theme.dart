@@ -43,6 +43,7 @@ class AppTheme {
     inputDecorationTheme: InputDecorationThemeData(
       filled: true,
       fillColor: appColors.surfaceColor,
+      errorMaxLines: 2,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
       hintStyle: TextStyle(
         color: appColors.onSurfaceColor.withValues(alpha: 0.6),

@@ -209,4 +209,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get home => 'Home';
+
+  @override
+  String get accountCreatedSuccessfully => 'Account created successfully';
+
+  @override
+  String get passwordResetSent =>
+      'If an account exists for this email, a password reset link has been sent. Check your inbox and spam folder.';
+
+  @override
+  String get authUserNotFound => 'No account found with this email.';
+
+  @override
+  String get authWrongPassword => 'Incorrect password. Please try again.';
+
+  @override
+  String get authInvalidCredential => 'Invalid email or password.';
+
+  @override
+  String get authEmailAlreadyInUse =>
+      'An account already exists with this email.';
+
+  @override
+  String get authWeakPassword => 'The password provided is too weak.';
+
+  @override
+  String get authUserDisabled => 'This account has been disabled.';
+
+  @override
+  String get authTooManyRequests =>
+      'Too many attempts. Please wait a while and try again.';
+
+  @override
+  String get authOperationNotAllowed => 'This sign-in method is not enabled.';
+
+  @override
+  String get authGoogleSignInFailed =>
+      'Google sign-in failed. Please try again.';
+
+  @override
+  String get authNetworkError =>
+      'Check your internet connection and try again.';
+
+  @override
+  String get authUnknownError => 'Something went wrong. Please try again.';
+
+  @override
+  String get logout => 'Logout';
 }

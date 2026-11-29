@@ -83,7 +83,19 @@
   "deleteAccount": "Delete Account",
   "updateData": "Update Data",
 
-  "home": "Home"
-
-
+  "home": "Home",
+  "accountCreatedSuccessfully": "Account created successfully",
+  "passwordResetSent": "If an account exists for this email, a password reset link has been sent. Check your inbox and spam folder.",
+  "authUserNotFound": "No account found with this email.",
+  "authWrongPassword": "Incorrect password. Please try again.",
+  "authInvalidCredential": "Invalid email or password.",
+  "authEmailAlreadyInUse": "An account already exists with this email.",
+  "authWeakPassword": "The password provided is too weak.",
+  "authUserDisabled": "This account has been disabled.",
+  "authTooManyRequests": "Too many attempts. Please wait a while and try again.",
+  "authOperationNotAllowed": "This sign-in method is not enabled.",
+  "authGoogleSignInFailed": "Google sign-in failed. Please try again.",
+  "authNetworkError": "Check your internet connection and try again.",
+  "authUnknownError": "Something went wrong. Please try again.",
+  "logout": "Logout"
 }
