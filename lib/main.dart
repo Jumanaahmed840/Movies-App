@@ -1,16 +1,22 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:movie_app/core/shared_ui/switch_language.dart';
 import 'package:movie_app/core/theme/app_colors.dart';
 import 'package:movie_app/core/theme/app_theme.dart';
+import 'package:movie_app/core/utils/app_toaster.dart';
+import 'package:movie_app/firebase_options.dart';
 import 'package:movie_app/l10n/app_localizations.dart';
 import 'package:movie_app/ui/auth/forget_password/forget_password_screen.dart';
 import 'package:movie_app/ui/auth/login/login_screen.dart';
 import 'package:movie_app/ui/auth/register/register_screen.dart';
+import 'package:movie_app/ui/home/home_screen.dart';
 import 'package:movie_app/ui/onboarding/onboarding_screen.dart';
 import 'package:movie_app/ui/splash_screen/splash_screen.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const MyApp());
 }
 
@@ -24,6 +30,7 @@ class MyApp extends StatelessWidget {
       builder: (context, locale, _) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
+          scaffoldMessengerKey: AppToaster.messengerKey,
           theme: AppTheme(DarkAppColors()).theme,
           locale: locale,
           localizationsDelegates: const [
@@ -38,6 +45,7 @@ class MyApp extends StatelessWidget {
             RegisterScreen.routeName: (context) => const RegisterScreen(),
             ForgetPasswordScreen.routeName: (context) =>
                 const ForgetPasswordScreen(),
+            HomeScreen.routeName: (context) => const HomeScreen(),
           },
           initialRoute: SplashScreen.routeName,
         );

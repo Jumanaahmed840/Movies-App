@@ -87,8 +87,19 @@
   "updateData": "تحديث البيانات",
 
   
-  "home": "الرئيسية"
-
-
- 
+  "home": "الرئيسية",
+  "accountCreatedSuccessfully": "تم إنشاء الحساب بنجاح",
+  "passwordResetSent": "لو في حساب بالإيميل ده، بعتنالك رابط إعادة تعيين الباسورد. راجع بريدك أو الـ Spam.",
+  "authUserNotFound": "مفيش حساب مسجل بالإيميل ده.",
+  "authWrongPassword": "الباسورد غلط. حاول تاني.",
+  "authInvalidCredential": "الإيميل أو الباسورد غير صحيح.",
+  "authEmailAlreadyInUse": "الإيميل ده مستخدم قبل كدا.",
+  "authWeakPassword": "الباسورد ضعيف جدًا.",
+  "authUserDisabled": "الحساب ده تم تعطيله.",
+  "authTooManyRequests": "محاولات كتير جدًا. استنى شوية وحاول تاني.",
+  "authOperationNotAllowed": "طريقة تسجيل الدخول دي غير مفعّلة.",
+  "authGoogleSignInFailed": "فشل تسجيل الدخول بجوجل. حاول تاني.",
+  "authNetworkError": "اتأكد من اتصالك بالإنترنت وحاول تاني.",
+  "authUnknownError": "حصلت مشكلة. حاول تاني.",
+  "logout": "تسجيل الخروج"
 }

@@ -35,6 +35,14 @@ abstract final class Validation {
     return null;
   }
 
+  static String? validateLoginPassword(BuildContext context, String? value) {
+    final l10n = AppLocalizations.of(context)!;
+    if ((value ?? '').isEmpty) {
+      return l10n.passwordRequired;
+    }
+    return null;
+  }
+
   static String? validateConfirmPassword(
     BuildContext context,
     String? value,
