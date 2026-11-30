@@ -5,12 +5,10 @@ import 'package:movie_app/core/shared_ui/switch_language.dart';
 import 'package:movie_app/core/theme/app_colors.dart';
 import 'package:movie_app/core/theme/app_theme.dart';
 import 'package:movie_app/core/utils/app_toaster.dart';
-import 'package:movie_app/firebase_options.dart';
 import 'package:movie_app/l10n/app_localizations.dart';
 import 'package:movie_app/ui/auth/forget_password/forget_password_screen.dart';
 import 'package:movie_app/ui/auth/login/login_screen.dart';
 import 'package:movie_app/ui/auth/register/register_screen.dart';
-import 'package:movie_app/ui/home/home_screen.dart';
 import 'package:movie_app/ui/onboarding/onboarding_screen.dart';
 import 'package:movie_app/ui/splash_screen/splash_screen.dart';
 
