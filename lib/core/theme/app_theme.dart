@@ -9,6 +9,19 @@ class AppTheme {
   ThemeData get theme => ThemeData(
     useMaterial3: true,
     brightness: appColors.brightness,
+
+    colorScheme: ColorScheme(
+      brightness: appColors.brightness,
+      primary: appColors.primaryColor,
+      onPrimary: appColors.onPrimaryColor,
+      secondary: appColors.secondaryColor,
+      onSecondary: appColors.onSecondaryColor,
+      error: appColors.errorColor,
+      onError: appColors.onErrorColor,
+      surface: appColors.surfaceColor,
+      onSurface: appColors.onSurfaceColor,
+    ),
+
     scaffoldBackgroundColor: appColors.onPrimaryColor,
     appBarTheme: AppBarTheme(
       backgroundColor: appColors.onPrimaryColor,
@@ -27,17 +40,6 @@ class AppTheme {
         foregroundColor: appColors.primaryColor,
         textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
       ),
-    ),
-    colorScheme: ColorScheme(
-      brightness: appColors.brightness,
-      primary: appColors.primaryColor,
-      onPrimary: appColors.onPrimaryColor,
-      secondary: appColors.secondaryColor,
-      onSecondary: appColors.onSecondaryColor,
-      error: appColors.errorColor,
-      onError: appColors.onErrorColor,
-      surface: appColors.surfaceColor,
-      onSurface: appColors.onSurfaceColor,
     ),
 
     inputDecorationTheme: InputDecorationThemeData(

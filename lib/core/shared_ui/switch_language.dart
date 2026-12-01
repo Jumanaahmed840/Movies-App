@@ -34,7 +34,7 @@ class SwitchLanguage extends StatelessWidget {
           child: Directionality(
             textDirection: TextDirection.ltr,
             child: ConstrainedBox(
-              constraints: BoxConstraints(minWidth: 92, minHeight: 48), //بحدد المساحةعلشان ال accessibility
+              constraints: BoxConstraints(minWidth: 92, minHeight: 48),
               child: Center(
                 child: InkWell(
                   onTap: () => _toggleLocale(activeLocale),
