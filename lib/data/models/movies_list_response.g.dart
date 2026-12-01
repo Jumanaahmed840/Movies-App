@@ -1,0 +1,82 @@
+
+part of 'movies_list_response.dart';
+
+
+
+MoviesListResponse _$MoviesListResponseFromJson(Map<String, dynamic> json) =>
+    MoviesListResponse(
+      status: json['status'] as String?,
+      statusMessage: json['status_message'] as String?,
+      data: json['data'] == null
+          ? null
+          : MoviesListData.fromJson(json['data'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$MoviesListResponseToJson(MoviesListResponse instance) =>
+    <String, dynamic>{
+      'status': instance.status,
+      'status_message': instance.statusMessage,
+      'data': instance.data,
+    };
+
+MoviesListData _$MoviesListDataFromJson(Map<String, dynamic> json) =>
+    MoviesListData(
+      movieCount: (json['movie_count'] as num?)?.toInt(),
+      limit: (json['limit'] as num?)?.toInt(),
+      pageNumber: (json['page_number'] as num?)?.toInt(),
+      movies: (json['movies'] as List<dynamic>?)
+          ?.map((e) => MovieDto.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$MoviesListDataToJson(MoviesListData instance) =>
+    <String, dynamic>{
+      'movie_count': instance.movieCount,
+      'limit': instance.limit,
+      'page_number': instance.pageNumber,
+      'movies': instance.movies,
+    };
+
+MovieDto _$MovieDtoFromJson(Map<String, dynamic> json) => MovieDto(
+  id: (json['id'] as num?)?.toInt(),
+  url: json['url'] as String?,
+  imdbCode: json['imdb_code'] as String?,
+  title: json['title'] as String?,
+  titleEnglish: json['title_english'] as String?,
+  titleLong: json['title_long'] as String?,
+  slug: json['slug'] as String?,
+  year: (json['year'] as num?)?.toInt(),
+  rating: (json['rating'] as num?)?.toDouble(),
+  runtime: (json['runtime'] as num?)?.toInt(),
+  genres: (json['genres'] as List<dynamic>?)?.map((e) => e as String).toList(),
+  summary: json['summary'] as String?,
+  descriptionFull: json['description_full'] as String?,
+  ytTrailerCode: json['yt_trailer_code'] as String?,
+  backgroundImage: json['background_image'] as String?,
+  backgroundImageOriginal: json['background_image_original'] as String?,
+  largeCoverImage: json['large_cover_image'] as String?,
+  dateUploaded: json['date_uploaded'] as String?,
+  dateUploadedUnix: (json['date_uploaded_unix'] as num?)?.toInt(),
+);
+
+Map<String, dynamic> _$MovieDtoToJson(MovieDto instance) => <String, dynamic>{
+  'id': instance.id,
+  'url': instance.url,
+  'imdb_code': instance.imdbCode,
+  'title': instance.title,
+  'title_english': instance.titleEnglish,
+  'title_long': instance.titleLong,
+  'slug': instance.slug,
+  'year': instance.year,
+  'rating': instance.rating,
+  'runtime': instance.runtime,
+  'genres': instance.genres,
+  'summary': instance.summary,
+  'description_full': instance.descriptionFull,
+  'yt_trailer_code': instance.ytTrailerCode,
+  'background_image': instance.backgroundImage,
+  'background_image_original': instance.backgroundImageOriginal,
+  'large_cover_image': instance.largeCoverImage,
+  'date_uploaded': instance.dateUploaded,
+  'date_uploaded_unix': instance.dateUploadedUnix,
+};
