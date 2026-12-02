@@ -44,6 +44,16 @@ class MoviesMapper {
         ? dto.descriptionFull!
         : (dto.descriptionIntro ?? '');
 
+    final cast = (dto.cast ?? const [])
+        .map(
+          (c) => CastEntity(
+            name: c.name ?? '',
+            characterName: c.characterName ?? '',
+            imageUrl: c.urlSmallImage ?? '',
+          ),
+        )
+        .toList();
+
     return MovieDetailsEntity(
       id: dto.id ?? 0,
       title: dto.title ?? '',
@@ -62,6 +72,7 @@ class MoviesMapper {
       ytTrailerCode: dto.ytTrailerCode ?? '',
       description: description,
       genres: dto.genres ?? const [],
+      cast: cast,
     );
   }
 

@@ -72,6 +72,13 @@
   "movieDetails": "تفاصيل الفيلم",
   "watch": "اتفرج",
   "screenShots": "لقطات من الفيلم",
+  "similar": "أفلام مشابهة",
+  "summary": "الملخص",
+  "cast": "طاقم التمثيل",
+  "genres": "التصنيفات",
+  "character": "الشخصية",
+  "noSummaryAvailable": "لا يوجد ملخص متاح.",
+  "unableToOpenLink": "تعذر فتح الرابط.",
 
 
   "profile": "البروفايل",

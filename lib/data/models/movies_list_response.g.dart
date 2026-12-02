@@ -1,7 +1,10 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'movies_list_response.dart';
 
-
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
 
 MoviesListResponse _$MoviesListResponseFromJson(Map<String, dynamic> json) =>
     MoviesListResponse(

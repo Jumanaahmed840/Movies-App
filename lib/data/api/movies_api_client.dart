@@ -29,4 +29,9 @@ abstract class MoviesApiClient {
     @Query('with_images') bool withImages = true,
     @Query('with_cast') bool withCast = true,
   });
+
+  @GET(ApiConstants.movieSuggestions)
+  Future<MoviesListResponse> getMovieSuggestions({
+    @Query('movie_id') required int movieId,
+  });
 }

@@ -181,6 +181,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get screenShots => 'لقطات من الفيلم';
 
   @override
+  String get similar => 'أفلام مشابهة';
+
+  @override
+  String get summary => 'الملخص';
+
+  @override
+  String get cast => 'طاقم التمثيل';
+
+  @override
+  String get genres => 'التصنيفات';
+
+  @override
+  String get character => 'الشخصية';
+
+  @override
+  String get noSummaryAvailable => 'لا يوجد ملخص متاح.';
+
+  @override
+  String get unableToOpenLink => 'تعذر فتح الرابط.';
+
+  @override
   String get profile => 'البروفايل';
 
   @override

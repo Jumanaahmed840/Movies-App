@@ -69,6 +69,13 @@
   "movieDetails": "Movie Details",
   "watch": "Watch",
   "screenShots": "Screen Shots",
+  "similar": "Similar",
+  "summary": "Summary",
+  "cast": "Cast",
+  "genres": "Genres",
+  "character": "Character",
+  "noSummaryAvailable": "No summary available.",
+  "unableToOpenLink": "Unable to open link.",
 
 
   "profile": "Profile",

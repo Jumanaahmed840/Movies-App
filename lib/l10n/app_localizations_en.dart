@@ -181,6 +181,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get screenShots => 'Screen Shots';
 
   @override
+  String get similar => 'Similar';
+
+  @override
+  String get summary => 'Summary';
+
+  @override
+  String get cast => 'Cast';
+
+  @override
+  String get genres => 'Genres';
+
+  @override
+  String get character => 'Character';
+
+  @override
+  String get noSummaryAvailable => 'No summary available.';
+
+  @override
+  String get unableToOpenLink => 'Unable to open link.';
+
+  @override
   String get profile => 'Profile';
 
   @override

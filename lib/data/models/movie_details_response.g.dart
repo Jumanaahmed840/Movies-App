@@ -58,6 +58,9 @@ MovieDetailsDto _$MovieDetailsDtoFromJson(Map<String, dynamic> json) =>
       largeScreenshotImage1: json['large_screenshot_image1'] as String?,
       largeScreenshotImage2: json['large_screenshot_image2'] as String?,
       largeScreenshotImage3: json['large_screenshot_image3'] as String?,
+      cast: (json['cast'] as List<dynamic>?)
+          ?.map((e) => CastDto.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$MovieDetailsDtoToJson(MovieDetailsDto instance) =>
@@ -82,4 +85,19 @@ Map<String, dynamic> _$MovieDetailsDtoToJson(MovieDetailsDto instance) =>
       'large_screenshot_image1': instance.largeScreenshotImage1,
       'large_screenshot_image2': instance.largeScreenshotImage2,
       'large_screenshot_image3': instance.largeScreenshotImage3,
+      'cast': instance.cast,
     };
+
+CastDto _$CastDtoFromJson(Map<String, dynamic> json) => CastDto(
+  name: json['name'] as String?,
+  characterName: json['character_name'] as String?,
+  urlSmallImage: json['url_small_image'] as String?,
+  imdbCode: json['imdb_code'] as String?,
+);
+
+Map<String, dynamic> _$CastDtoToJson(CastDto instance) => <String, dynamic>{
+  'name': instance.name,
+  'character_name': instance.characterName,
+  'url_small_image': instance.urlSmallImage,
+  'imdb_code': instance.imdbCode,
+};
