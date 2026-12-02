@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/core/di/di.dart';
-import 'package:movie_app/core/utils/app_toaster.dart';
 import 'package:movie_app/domain/entities/movie_details_entity.dart';
 import 'package:movie_app/domain/usecases/add_to_history_usecase.dart';
 import 'package:movie_app/l10n/app_localizations.dart';
@@ -12,7 +11,6 @@ import 'package:movie_app/ui/movie_details/widgets/movie_details_header.dart';
 import 'package:movie_app/ui/movie_details/widgets/movie_genres_section.dart';
 import 'package:movie_app/ui/movie_details/widgets/movie_screenshots_section.dart';
 import 'package:movie_app/ui/movie_details/widgets/similar_movies_section.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class MovieDetailsTab extends StatelessWidget {
   static const String routeName = '/movie-details';
@@ -80,8 +78,7 @@ class _MovieDetailsView extends StatelessWidget {
                   onBackTap: () => Navigator.of(context).pop(),
                   onBookmarkTap: () =>
                       context.read<MovieDetailsCubit>().toggleBookmark(),
-                  onPlayTap: () =>
-                      _openMovieLink(context, movie, preferTrailer: true),
+                  onPlayTap: () {},
                 ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -100,11 +97,7 @@ class _MovieDetailsView extends StatelessWidget {
                               borderRadius: BorderRadius.circular(15),
                             ),
                           ),
-                          onPressed: () => _openMovieLink(
-                            context,
-                            movie,
-                            preferTrailer: false,
-                          ),
+                          onPressed: () {},
                           child: Text(
                             l10n.watch,
                             style: const TextStyle(
@@ -154,41 +147,6 @@ class _MovieDetailsView extends StatelessWidget {
         },
       ),
     );
-  }
-  Future<void> _openMovieLink(
-    BuildContext context,
-    MovieDetailsEntity movie, {
-    required bool preferTrailer,
-  }) async {
-    final l10n = AppLocalizations.of(context)!;
-    context.read<MovieDetailsCubit>().recordHistory();
-
-    final trailerUrl = movie.ytTrailerCode.isNotEmpty
-        ? 'https://www.youtube.com/watch?v=${movie.ytTrailerCode}'
-        : '';
-    final target = preferTrailer
-        ? (trailerUrl.isNotEmpty ? trailerUrl : movie.watchUrl)
-        : (movie.watchUrl.isNotEmpty ? movie.watchUrl : trailerUrl);
-
-    final uri = Uri.tryParse(target);
-    if (target.isEmpty || uri == null) {
-      AppToaster.showError(l10n.unableToOpenLink);
-      return;
-    }
-
-    try {
-      final launched = await launchUrl(
-        uri,
-        mode: LaunchMode.externalApplication,
-      );
-      if (!launched && context.mounted) {
-        AppToaster.showError(l10n.unableToOpenLink);
-      }
-    } catch (_) {
-      if (context.mounted) {
-        AppToaster.showError(l10n.unableToOpenLink);
-      }
-    }
   }
 }
 
