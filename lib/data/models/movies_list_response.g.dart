@@ -58,6 +58,8 @@ MovieDto _$MovieDtoFromJson(Map<String, dynamic> json) => MovieDto(
   backgroundImage: json['background_image'] as String?,
   backgroundImageOriginal: json['background_image_original'] as String?,
   largeCoverImage: json['large_cover_image'] as String?,
+  mediumCoverImage: json['medium_cover_image'] as String?,
+  smallCoverImage: json['small_cover_image'] as String?,
   dateUploaded: json['date_uploaded'] as String?,
   dateUploadedUnix: (json['date_uploaded_unix'] as num?)?.toInt(),
 );
@@ -80,6 +82,8 @@ Map<String, dynamic> _$MovieDtoToJson(MovieDto instance) => <String, dynamic>{
   'background_image': instance.backgroundImage,
   'background_image_original': instance.backgroundImageOriginal,
   'large_cover_image': instance.largeCoverImage,
+  'medium_cover_image': instance.mediumCoverImage,
+  'small_cover_image': instance.smallCoverImage,
   'date_uploaded': instance.dateUploaded,
   'date_uploaded_unix': instance.dateUploadedUnix,
 };

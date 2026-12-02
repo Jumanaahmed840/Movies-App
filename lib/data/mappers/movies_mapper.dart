@@ -7,7 +7,11 @@ import 'package:movie_app/domain/entities/movie_entity.dart';
 @injectable
 class MoviesMapper {
   MovieEntity toMovieEntity(MovieDto dto) {
-    final poster = dto.largeCoverImage ?? '';
+    final poster = _resolvePoster(
+      dto.largeCoverImage,
+      dto.mediumCoverImage,
+      dto.smallCoverImage,
+    );
     final dateAdded = dto.dateUploaded ?? '';
     final parsedTimestamp = dateAdded.isNotEmpty
         ? (DateTime.tryParse(dateAdded)?.millisecondsSinceEpoch ?? 0) ~/ 1000
@@ -74,6 +78,17 @@ class MoviesMapper {
       genres: dto.genres ?? const [],
       cast: cast,
     );
+  }
+
+  String _resolvePoster(
+    String? large,
+    String? medium,
+    String? small,
+  ) {
+    if (large != null && large.isNotEmpty) return large;
+    if (medium != null && medium.isNotEmpty) return medium;
+    if (small != null && small.isNotEmpty) return small;
+    return '';
   }
 
   String _resolveBackdrop(

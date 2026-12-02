@@ -70,6 +70,10 @@ class MovieDto {
   final String? backgroundImageOriginal;
   @JsonKey(name: 'large_cover_image')
   final String? largeCoverImage;
+  @JsonKey(name: 'medium_cover_image')
+  final String? mediumCoverImage;
+  @JsonKey(name: 'small_cover_image')
+  final String? smallCoverImage;
   @JsonKey(name: 'date_uploaded')
   final String? dateUploaded;
   @JsonKey(name: 'date_uploaded_unix')
@@ -93,6 +97,8 @@ class MovieDto {
     this.backgroundImage,
     this.backgroundImageOriginal,
     this.largeCoverImage,
+    this.mediumCoverImage,
+    this.smallCoverImage,
     this.dateUploaded,
     this.dateUploadedUnix,
   });
