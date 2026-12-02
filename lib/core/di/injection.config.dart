@@ -10,11 +10,13 @@ import '../../domain/repositories/movies_repo.dart' ;
 import '../../domain/usecases/get_available_movies_usecase.dart' ;
 import '../../domain/usecases/get_movie_details_usecase.dart' ;
 import '../../domain/usecases/get_movies_by_genre_usecase.dart' ;
+import '../../domain/usecases/search_movies_use_case.dart';
+import '../../ui/home/tabs/browse_tab/cubit/browse_cubit.dart';
 import '../../ui/home/tabs/home_tab/cubit/home_tab_cubit.dart' ;
+import '../../ui/home/tabs/search_tab/cubit/search_cubit.dart';
 import '../utils/provide_dio.dart' as dio_module;
 
 extension GetItInjectableX on GetIt {
-  // initializes the registration of main-scope dependencies inside of GetIt
   GetIt init({
     String? environment,
     EnvironmentFilter? environmentFilter,
@@ -41,12 +43,21 @@ extension GetItInjectableX on GetIt {
     gh.factory<GetMoviesByGenreUseCase>(
       () => GetMoviesByGenreUseCase(gh<MoviesRepo>()),
     );
-   
+    gh.factory<SearchMoviesUseCase>(
+      () => SearchMoviesUseCase(gh<MoviesRepo>()),
+    );
+
     gh.factory<HomeTabCubit>(
       () => HomeTabCubit(
         gh<GetAvailableMoviesUseCase>(),
         gh<GetMoviesByGenreUseCase>(),
       ),
+    );
+    gh.factory<SearchCubit>(
+      () => SearchCubit(gh<SearchMoviesUseCase>()),
+    );
+    gh.factory<BrowseCubit>(
+      () => BrowseCubit(gh<GetMoviesByGenreUseCase>()),
     );
     return this;
   }

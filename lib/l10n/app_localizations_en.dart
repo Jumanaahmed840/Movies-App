@@ -157,6 +157,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get search => 'Search';
 
   @override
+  String get noMoviesFound => 'No movies found';
+
+  @override
+  String get tryAgain => 'Try Again';
+
+  @override
   String get browse => 'Browse';
 
   @override

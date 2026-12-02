@@ -157,6 +157,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get search => 'بحث';
 
   @override
+  String get noMoviesFound => 'لم يتم العثور على أفلام';
+
+  @override
+  String get tryAgain => 'حاول تاني';
+
+  @override
   String get browse => 'تصفح';
 
   @override

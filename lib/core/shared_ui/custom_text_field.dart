@@ -11,6 +11,7 @@ class CustomTextField extends StatefulWidget {
   final TextInputType keyboardType;
   final TextInputAction textInputAction;
   final List<TextInputFormatter>? inputFormatters;
+  final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onFieldSubmitted;
 
   const CustomTextField({
@@ -24,6 +25,7 @@ class CustomTextField extends StatefulWidget {
     this.keyboardType = TextInputType.text,
     this.textInputAction = TextInputAction.next,
     this.inputFormatters,
+    this.onChanged,
     this.onFieldSubmitted,
   });
 
@@ -59,6 +61,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
         textInputAction: widget.textInputAction,
         inputFormatters: widget.inputFormatters,
         validator: widget.validator,
+        onChanged: widget.onChanged,
         onFieldSubmitted: widget.onFieldSubmitted,
         style: theme.textTheme.bodyLarge?.copyWith(fontSize: 16),
         cursorColor: theme.colorScheme.primary,

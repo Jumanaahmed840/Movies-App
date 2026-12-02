@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:movie_app/l10n/app_localizations.dart';
+import 'package:movie_app/ui/home/tabs/browse_tab/browse_tab.dart';
 import 'package:movie_app/ui/home/tabs/home_tab/home_tab.dart';
+import 'package:movie_app/ui/home/tabs/search_tab/search_tab.dart';
 
 class HomeScreen extends StatefulWidget {
   static const String routeName = "/home";
@@ -34,13 +36,9 @@ class _HomeScreenState extends State<HomeScreen> {
           HomeTab(
             onSeeMoreGenreTap: _openBrowseWithGenre,
           ),
-          Center(child: Text(l10n.search)),
-          Center(
-            child: Text(
-              _selectedBrowseGenre != null
-                  ? '${l10n.browse} ($_selectedBrowseGenre)'
-                  : l10n.browse,
-            ),
+          const SearchTab(),
+          BrowseTab(
+            initialGenre: _selectedBrowseGenre,
           ),
           Center(child: Text(l10n.profile)),
         ],
