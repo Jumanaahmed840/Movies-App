@@ -1,6 +1,4 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:movie_app/ui/home/home_screen.dart';
 import 'package:movie_app/ui/onboarding/onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -17,9 +15,7 @@ class _SplashScreenState extends State<SplashScreen> {
     super.initState();
     Future.delayed(const Duration(seconds: 3), () {
       if (!mounted) return;
-      final user = FirebaseAuth.instance.currentUser;
-      final route = user != null ? HomeScreen.routeName : OnboardingScreen.routeName;
-      Navigator.pushReplacementNamed(context, route);
+      Navigator.pushReplacementNamed(context, OnboardingScreen.routeName);
     });
   }
 

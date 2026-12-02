@@ -278,5 +278,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authUnknownError => 'حصلت مشكلة. حاول تاني.';
 
   @override
+  String get authRequiresRecentLogin =>
+      'لأسباب أمنية، اعمل تسجيل خروج وادخل تاني قبل ما تمسح الحساب.';
+
+  @override
   String get logout => 'تسجيل الخروج';
+
+  @override
+  String get profileUpdatedSuccessfully => 'تم تحديث البيانات بنجاح';
+
+  @override
+  String get accountDeletedSuccessfully => 'تم مسح الحساب بنجاح';
+
+  @override
+  String get deleteAccountConfirmTitle => 'مسح الحساب';
+
+  @override
+  String get deleteAccountConfirmMessage =>
+      'متأكد إنك عايز تمسح حسابك نهائيًا؟ مش هتقدر ترجّعه تاني.';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get delete => 'مسح';
+
+  @override
+  String get retry => 'حاول تاني';
+
+  @override
+  String get emptyWatchList => 'قائمة المشاهدة فاضية';
+
+  @override
+  String get emptyHistory => 'السجل فاضي';
 }

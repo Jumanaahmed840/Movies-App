@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movie_app/core/utils/avatar_assets.dart';
 import 'package:movie_app/l10n/app_localizations.dart';
 
 class AvatarSelector extends StatefulWidget {
@@ -8,17 +9,7 @@ class AvatarSelector extends StatefulWidget {
 
   const AvatarSelector({
     super.key,
-    this.avatarAssets = const [
-      'assets/avatar_1.png',
-      'assets/avatar_2.png',
-      'assets/avatar_3.png',
-      'assets/avatar_4.png',
-      'assets/avatar_5.png',
-      'assets/avatar_6.png',
-      'assets/avatar_7.png',
-      'assets/avatar_8.png',
-      'assets/avatar_9.png',
-    ],
+    this.avatarAssets = AvatarAssets.all,
     this.initialIndex = 1,
     this.onAvatarSelected,
   });
@@ -100,7 +91,10 @@ class _AvatarSelectorState extends State<AvatarSelector> {
           ),
         ),
         SizedBox(height: 8),
-        Text(l10n.avatar, style: theme.textTheme.bodyMedium?.copyWith(fontSize: 16),),
+        Text(
+          l10n.avatar,
+          style: theme.textTheme.bodyMedium?.copyWith(fontSize: 16),
+        ),
       ],
     );
   }

@@ -28,4 +28,14 @@ class UserDatabase {
     await saveUser(user);
     return user;
   }
+
+  Future<void> updateUser(UserModel user) async {
+    await getCollectionReference()
+        .doc(user.uid)
+        .set(user, SetOptions(merge: true));
+  }
+
+  Future<void> deleteUser(String uid) async {
+    await getCollectionReference().doc(uid).delete();
+  }
 }

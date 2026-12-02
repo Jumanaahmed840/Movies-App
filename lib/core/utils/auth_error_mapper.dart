@@ -23,6 +23,7 @@ String _mapAuthCode(AppLocalizations l10n, AuthErrorCode code) {
     AuthErrorCode.tooManyRequests => l10n.authTooManyRequests,
     AuthErrorCode.operationNotAllowed => l10n.authOperationNotAllowed,
     AuthErrorCode.googleSignInFailed => l10n.authGoogleSignInFailed,
+    AuthErrorCode.requiresRecentLogin => l10n.authRequiresRecentLogin,
     AuthErrorCode.unknown => l10n.authUnknownError,
   };
 }

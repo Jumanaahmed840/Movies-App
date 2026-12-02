@@ -106,5 +106,15 @@
   "authGoogleSignInFailed": "Google sign-in failed. Please try again.",
   "authNetworkError": "Check your internet connection and try again.",
   "authUnknownError": "Something went wrong. Please try again.",
-  "logout": "Logout"
+  "authRequiresRecentLogin": "For security, please log out and log back in before deleting your account.",
+  "logout": "Logout",
+  "profileUpdatedSuccessfully": "Profile updated successfully",
+  "accountDeletedSuccessfully": "Account deleted successfully",
+  "deleteAccountConfirmTitle": "Delete Account",
+  "deleteAccountConfirmMessage": "Are you sure you want to permanently delete your account? This action cannot be undone.",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "retry": "Retry",
+  "emptyWatchList": "Your watch list is empty",
+  "emptyHistory": "Your history is empty"
 }
