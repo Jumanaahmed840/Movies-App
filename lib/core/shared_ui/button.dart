@@ -4,6 +4,7 @@ class Button extends StatelessWidget {
   final String text;
   final VoidCallback? onPressed;
   final Widget? leadingIcon;
+  final Widget? trailingIcon;
   final bool isLoading;
   final bool isEnabled;
   final Color? backgroundColor;
@@ -14,6 +15,7 @@ class Button extends StatelessWidget {
     required this.text,
     required this.onPressed,
     this.leadingIcon,
+    this.trailingIcon,
     this.isLoading = false,
     this.isEnabled = true,
     this.backgroundColor,
@@ -26,10 +28,8 @@ class Button extends StatelessWidget {
     final effectiveOnPressed = (isEnabled && !isLoading) ? onPressed : null;
     return FilledButton(
       onPressed: effectiveOnPressed,
-      style: (backgroundColor != null || foregroundColor != null)
-          ? FilledButton.styleFrom(backgroundColor: backgroundColor, foregroundColor: foregroundColor,) : null,
-      child: isLoading ? SizedBox(
-              width: 24, height: 24,
+      style: (backgroundColor != null || foregroundColor != null) ? FilledButton.styleFrom(backgroundColor: backgroundColor, foregroundColor: foregroundColor,) : null,
+      child: isLoading ? SizedBox(width: 24, height: 24,
               child: CircularProgressIndicator(
                 strokeWidth: 2.5,
                 color: foregroundColor ?? colorScheme.onPrimary,
@@ -40,11 +40,12 @@ class Button extends StatelessWidget {
               children: [
                 if (leadingIcon != null) ...[
                   leadingIcon!,
-                   SizedBox(width: 12),
+                   SizedBox(width: 10),
                 ],
                 Flexible(
                   child: Text(text, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500,),),
                 ),
+                if (trailingIcon != null) ...[SizedBox(width: 10), trailingIcon!,],
               ],
             ),
     );

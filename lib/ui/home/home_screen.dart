@@ -1,23 +1,33 @@
 import 'package:flutter/material.dart';
+import 'package:movie_app/core/di/di.dart';
 import 'package:movie_app/domain/entities/movie_entity.dart';
+import 'package:movie_app/domain/usecases/add_to_history_usecase.dart';
 import 'package:movie_app/l10n/app_localizations.dart';
 import 'package:movie_app/ui/home/tabs/browse_tab/browse_tab.dart';
 import 'package:movie_app/ui/home/tabs/home_tab/home_tab.dart';
 import 'package:movie_app/ui/home/tabs/search_tab/search_tab.dart';
 import 'package:movie_app/ui/movie_details/movie_details_tab.dart';
+import 'package:movie_app/ui/profile/profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   static const String routeName = "/home";
 
-  const HomeScreen({super.key});
+  final int initialTabIndex;
+  const HomeScreen({super.key, this.initialTabIndex = 0});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  int _selectedIndex = 0;
+  late int _selectedIndex;
   String? _selectedBrowseGenre;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedIndex = widget.initialTabIndex;
+  }
 
   void _openBrowseWithGenre(String genre) {
     setState(() {
@@ -27,6 +37,9 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _openMovieDetails(MovieEntity movie) {
+    if (getIt.isRegistered<AddToHistoryUseCase>()) {
+      getIt<AddToHistoryUseCase>()(movie);
+    }
     Navigator.of(context).pushNamed(
       MovieDetailsTab.routeName,
       arguments: movie.id,
@@ -53,7 +66,7 @@ class _HomeScreenState extends State<HomeScreen> {
             initialGenre: _selectedBrowseGenre,
             onMovieTap: _openMovieDetails,
           ),
-          Center(child: Text(l10n.profile)),
+          const ProfileScreen(),
         ],
       ),
       bottomNavigationBar: _buildBottomNavBar(l10n),

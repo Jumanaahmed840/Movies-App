@@ -9,6 +9,7 @@ enum AuthErrorCode {
   tooManyRequests,
   operationNotAllowed,
   googleSignInFailed,
+  requiresRecentLogin,
   unknown,
 }
 

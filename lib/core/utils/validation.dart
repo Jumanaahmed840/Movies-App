@@ -82,4 +82,12 @@ abstract final class Validation {
     }
     return null;
   }
+
+  static String? validateOptionalPhone(BuildContext context, String? value) {
+    final trimmed = value?.trim() ?? '';
+    if (trimmed.isEmpty) {
+      return null;
+    }
+    return validatePhone(context, trimmed);
+  }
 }

@@ -105,6 +105,7 @@ class AuthRepositoryImpl implements AuthRepository {
       'user-disabled' => AuthErrorCode.userDisabled,
       'too-many-requests' => AuthErrorCode.tooManyRequests,
       'operation-not-allowed' => AuthErrorCode.operationNotAllowed,
+      'requires-recent-login' => AuthErrorCode.requiresRecentLogin,
       _ => AuthErrorCode.unknown,
     };
     return AuthError(code, message: e.message);

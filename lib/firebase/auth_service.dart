@@ -107,6 +107,69 @@ class AuthService {
     await firebaseAuth.sendPasswordResetEmail(email: email.trim());
   }
 
+  Future<UserModel> getCurrentUserProfile() async {
+    final user = _requireCurrentUser();
+    final stored = await _userDatabase.getUser(user.uid);
+    if (stored != null) return stored;
+    final fallback = UserModel(
+      uid: user.uid,
+      name: user.displayName?.trim() ?? '',
+      email: user.email?.trim() ?? '',
+    );
+    await _userDatabase.saveUser(fallback);
+    return fallback;
+  }
+
+  Future<UserModel> updateProfile({
+    required String name,
+    required String phone,
+    required int avatarIndex,
+  }) async {
+    final user = _requireCurrentUser();
+    final trimmedName = name.trim();
+    await user.updateDisplayName(trimmedName);
+    final updated = UserModel(
+      uid: user.uid,
+      name: trimmedName,
+      email: user.email?.trim() ?? '',
+      phone: phone.trim(),
+      avatarIndex: avatarIndex,
+    );
+    await _userDatabase.updateUser(updated);
+    return updated;
+  }
+
+  Future<void> sendCurrentUserPasswordResetEmail() async {
+    final email = _requireCurrentUser().email?.trim() ?? '';
+    if (email.isEmpty) {
+      throw FirebaseAuthException(code: 'invalid-email');
+    }
+    await forgetPassword(email);
+  }
+
+  Future<void> deleteAccount() async {
+    final user = _requireCurrentUser();
+    final backup = await _userDatabase.getUser(user.uid);
+    await _userDatabase.deleteUser(user.uid);
+    try {
+      await user.delete();
+    } catch (_) {
+      if (backup != null) {
+        await _userDatabase.saveUser(backup);
+      }
+      rethrow;
+    }
+    await _safeGoogleSignOut();
+  }
+
+  User _requireCurrentUser() {
+    final user = firebaseAuth.currentUser;
+    if (user == null) {
+      throw FirebaseAuthException(code: 'user-not-found');
+    }
+    return user;
+  }
+
   Future<void> signOut() async {
     await _safeGoogleSignOut();
     await firebaseAuth.signOut();

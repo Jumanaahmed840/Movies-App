@@ -110,5 +110,15 @@
   "authGoogleSignInFailed": "فشل تسجيل الدخول بجوجل. حاول تاني.",
   "authNetworkError": "اتأكد من اتصالك بالإنترنت وحاول تاني.",
   "authUnknownError": "حصلت مشكلة. حاول تاني.",
-  "logout": "تسجيل الخروج"
+  "authRequiresRecentLogin": "لأسباب أمنية، اعمل تسجيل خروج وادخل تاني قبل ما تمسح الحساب.",
+  "logout": "تسجيل الخروج",
+  "profileUpdatedSuccessfully": "تم تحديث البيانات بنجاح",
+  "accountDeletedSuccessfully": "تم مسح الحساب بنجاح",
+  "deleteAccountConfirmTitle": "مسح الحساب",
+  "deleteAccountConfirmMessage": "متأكد إنك عايز تمسح حسابك نهائيًا؟ مش هتقدر ترجّعه تاني.",
+  "cancel": "إلغاء",
+  "delete": "مسح",
+  "retry": "حاول تاني",
+  "emptyWatchList": "قائمة المشاهدة فاضية",
+  "emptyHistory": "السجل فاضي"
 }

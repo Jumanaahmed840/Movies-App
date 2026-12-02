@@ -1,3 +1,4 @@
+import 'package:movie_app/domain/entities/movie_entity.dart';
 class CastEntity {
   final String name;
   final String characterName;
@@ -79,5 +80,8 @@ class MovieDetailsEntity {
       cast: cast ?? this.cast,
       isBookmarked: isBookmarked ?? this.isBookmarked,
     );
+  }
+  MovieEntity toMovieEntity() {
+    return MovieEntity(id: id, title: title, posterImage: posterImage, backdropImage: backdropImage, rating: rating, genres: genres,);
   }
 }

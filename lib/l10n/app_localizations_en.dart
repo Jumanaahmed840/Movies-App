@@ -282,5 +282,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authUnknownError => 'Something went wrong. Please try again.';
 
   @override
+  String get authRequiresRecentLogin =>
+      'For security, please log out and log back in before deleting your account.';
+
+  @override
   String get logout => 'Logout';
+
+  @override
+  String get profileUpdatedSuccessfully => 'Profile updated successfully';
+
+  @override
+  String get accountDeletedSuccessfully => 'Account deleted successfully';
+
+  @override
+  String get deleteAccountConfirmTitle => 'Delete Account';
+
+  @override
+  String get deleteAccountConfirmMessage =>
+      'Are you sure you want to permanently delete your account? This action cannot be undone.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get emptyWatchList => 'Your watch list is empty';
+
+  @override
+  String get emptyHistory => 'Your history is empty';
 }
