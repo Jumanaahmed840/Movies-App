@@ -13,4 +13,6 @@ abstract class MoviesRepo {
   });
 
   Future<ApiResult<MovieDetailsEntity>> getMovieDetails(int movieId);
+
+  Future<ApiResult<List<MovieEntity>>> getMovieSuggestions(int movieId);
 }

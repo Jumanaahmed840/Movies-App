@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie_app/core/di/di.dart';
+import 'package:movie_app/domain/entities/movie_entity.dart';
 import 'package:movie_app/l10n/app_localizations.dart';
 import 'package:movie_app/ui/home/tabs/home_tab/cubit/home_tab_cubit.dart';
 import 'package:movie_app/ui/home/tabs/home_tab/cubit/home_tab_states.dart';
@@ -10,25 +11,34 @@ import 'package:movie_app/ui/home/tabs/home_tab/widgets/genre_movies_section.dar
 
 class HomeTab extends StatelessWidget {
   final ValueChanged<String>? onSeeMoreGenreTap;
+  final ValueChanged<MovieEntity>? onMovieTap;
 
   const HomeTab({
     super.key,
     this.onSeeMoreGenreTap,
+    this.onMovieTap,
   });
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => getIt<HomeTabCubit>()..loadHomeMovies(),
-      child: _HomeTabView(onSeeMoreGenreTap: onSeeMoreGenreTap),
+      child: _HomeTabView(
+        onSeeMoreGenreTap: onSeeMoreGenreTap,
+        onMovieTap: onMovieTap,
+      ),
     );
   }
 }
 
 class _HomeTabView extends StatelessWidget {
   final ValueChanged<String>? onSeeMoreGenreTap;
+  final ValueChanged<MovieEntity>? onMovieTap;
 
-  const _HomeTabView({this.onSeeMoreGenreTap});
+  const _HomeTabView({
+    this.onSeeMoreGenreTap,
+    this.onMovieTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -56,6 +66,7 @@ class _HomeTabView extends StatelessWidget {
         return _HomeContentView(
           state: state,
           onSeeMoreGenreTap: onSeeMoreGenreTap,
+          onMovieTap: onMovieTap,
         );
       },
     );
@@ -109,10 +120,12 @@ class _HomeErrorView extends StatelessWidget {
 class _HomeContentView extends StatelessWidget {
   final HomeTabState state;
   final ValueChanged<String>? onSeeMoreGenreTap;
+  final ValueChanged<MovieEntity>? onMovieTap;
 
   const _HomeContentView({
     required this.state,
     this.onSeeMoreGenreTap,
+    this.onMovieTap,
   });
 
   @override
@@ -155,6 +168,7 @@ class _HomeContentView extends StatelessWidget {
                     onPageChanged: (index) {
                       context.read<HomeTabCubit>().changeCarouselIndex(index);
                     },
+                    onMovieTap: onMovieTap,
                   ),
                   const SizedBox(height: 18),
                   Padding(
@@ -188,6 +202,7 @@ class _HomeContentView extends StatelessWidget {
                           onSeeMoreTap: onSeeMoreGenreTap != null
                               ? () => onSeeMoreGenreTap!(section.genre)
                               : null,
+                          onMovieTap: onMovieTap,
                         );
                       },
                     ),

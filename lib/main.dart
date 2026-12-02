@@ -12,6 +12,7 @@ import 'package:movie_app/ui/auth/forget_password/forget_password_screen.dart';
 import 'package:movie_app/ui/auth/login/login_screen.dart';
 import 'package:movie_app/ui/auth/register/register_screen.dart';
 import 'package:movie_app/ui/home/home_screen.dart';
+import 'package:movie_app/ui/movie_details/movie_details_tab.dart';
 import 'package:movie_app/ui/onboarding/onboarding_screen.dart';
 import 'package:movie_app/ui/splash_screen/splash_screen.dart';
 
@@ -48,7 +49,7 @@ class MyApp extends StatelessWidget {
             ForgetPasswordScreen.routeName: (context) =>
                 const ForgetPasswordScreen(),
             HomeScreen.routeName: (context) => const HomeScreen(),
-            
+            MovieDetailsTab.routeName: (context) => const MovieDetailsTab(),
           },
           initialRoute: SplashScreen.routeName,
         );

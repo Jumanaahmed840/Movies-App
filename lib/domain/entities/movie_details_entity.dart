@@ -1,3 +1,15 @@
+class CastEntity {
+  final String name;
+  final String characterName;
+  final String imageUrl;
+
+  const CastEntity({
+    required this.name,
+    required this.characterName,
+    required this.imageUrl,
+  });
+}
+
 class MovieDetailsEntity {
   final int id;
   final String title;
@@ -12,6 +24,7 @@ class MovieDetailsEntity {
   final String ytTrailerCode;
   final String description;
   final List<String> genres;
+  final List<CastEntity> cast;
   final bool isBookmarked;
 
   const MovieDetailsEntity({
@@ -28,10 +41,9 @@ class MovieDetailsEntity {
     required this.ytTrailerCode,
     required this.description,
     required this.genres,
+    this.cast = const [],
     this.isBookmarked = false,
   });
-
-  
 
   MovieDetailsEntity copyWith({
     int? id,
@@ -47,6 +59,7 @@ class MovieDetailsEntity {
     String? ytTrailerCode,
     String? description,
     List<String>? genres,
+    List<CastEntity>? cast,
     bool? isBookmarked,
   }) {
     return MovieDetailsEntity(
@@ -63,6 +76,7 @@ class MovieDetailsEntity {
       ytTrailerCode: ytTrailerCode ?? this.ytTrailerCode,
       description: description ?? this.description,
       genres: genres ?? this.genres,
+      cast: cast ?? this.cast,
       isBookmarked: isBookmarked ?? this.isBookmarked,
     );
   }

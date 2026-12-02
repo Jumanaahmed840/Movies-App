@@ -68,6 +68,7 @@ class MovieDetailsDto {
   final String? largeScreenshotImage2;
   @JsonKey(name: 'large_screenshot_image3')
   final String? largeScreenshotImage3;
+  final List<CastDto>? cast;
 
   const MovieDetailsDto({
     this.id,
@@ -90,11 +91,34 @@ class MovieDetailsDto {
     this.largeScreenshotImage1,
     this.largeScreenshotImage2,
     this.largeScreenshotImage3,
+    this.cast,
   });
 
   factory MovieDetailsDto.fromJson(Map<String, dynamic> json) =>
       _$MovieDetailsDtoFromJson(json);
 
   Map<String, dynamic> toJson() => _$MovieDetailsDtoToJson(this);
+}
 
+@JsonSerializable()
+class CastDto {
+  final String? name;
+  @JsonKey(name: 'character_name')
+  final String? characterName;
+  @JsonKey(name: 'url_small_image')
+  final String? urlSmallImage;
+  @JsonKey(name: 'imdb_code')
+  final String? imdbCode;
+
+  const CastDto({
+    this.name,
+    this.characterName,
+    this.urlSmallImage,
+    this.imdbCode,
+  });
+
+  factory CastDto.fromJson(Map<String, dynamic> json) =>
+      _$CastDtoFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CastDtoToJson(this);
 }

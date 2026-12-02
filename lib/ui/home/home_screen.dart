@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:movie_app/domain/entities/movie_entity.dart';
 import 'package:movie_app/l10n/app_localizations.dart';
 import 'package:movie_app/ui/home/tabs/browse_tab/browse_tab.dart';
 import 'package:movie_app/ui/home/tabs/home_tab/home_tab.dart';
 import 'package:movie_app/ui/home/tabs/search_tab/search_tab.dart';
+import 'package:movie_app/ui/movie_details/movie_details_tab.dart';
 
 class HomeScreen extends StatefulWidget {
   static const String routeName = "/home";
@@ -24,6 +26,13 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  void _openMovieDetails(MovieEntity movie) {
+    Navigator.of(context).pushNamed(
+      MovieDetailsTab.routeName,
+      arguments: movie.id,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -35,10 +44,14 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           HomeTab(
             onSeeMoreGenreTap: _openBrowseWithGenre,
+            onMovieTap: _openMovieDetails,
           ),
-          const SearchTab(),
+          SearchTab(
+            onMovieTap: _openMovieDetails,
+          ),
           BrowseTab(
             initialGenre: _selectedBrowseGenre,
+            onMovieTap: _openMovieDetails,
           ),
           Center(child: Text(l10n.profile)),
         ],

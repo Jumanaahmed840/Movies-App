@@ -1,7 +1,6 @@
 class MovieGenres {
   MovieGenres._();
 
-  /// Standard IMDb genres/interests supported by the movies API.
   static const List<String> all = [
     'Action',
     'Adventure',

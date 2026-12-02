@@ -61,6 +61,23 @@ class MoviesRepoImpl implements MoviesRepo {
     });
   }
 
+  @override
+  Future<ApiResult<List<MovieEntity>>> getMovieSuggestions(int movieId) {
+    return _safeCall(() async {
+      final response = await _apiClient.getMovieSuggestions(movieId: movieId);
+      if (response.status != null && response.status != 'ok') {
+        final message =
+            response.statusMessage ?? 'Failed to load movie suggestions';
+        return Failure(
+          exception: UnknownError(message: message),
+          message: message,
+        );
+      }
+      final dtos = response.data?.movies ?? const [];
+      return Success(_mapper.toMovieEntities(dtos));
+    });
+  }
+
   Future<ApiResult<T>> _safeCall<T>(Future<ApiResult<T>> Function() call) async {
     try {
       return await call();
