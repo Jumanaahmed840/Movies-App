@@ -100,11 +100,7 @@ class _MovieDetailsView extends StatelessWidget {
                               borderRadius: BorderRadius.circular(15),
                             ),
                           ),
-                          onPressed: () => _openMovieLink(
-                            context,
-                            movie,
-                            preferTrailer: false,
-                          ),
+                          onPressed: () {},
                           child: Text(
                             l10n.watch,
                             style: const TextStyle(
